@@ -12,7 +12,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #ef4444;
-      --accent-hover: #dc2626;
       --blue: #3b82f6;
       --green: #10b981;
       --purple: #a855f7;
@@ -23,36 +22,31 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      padding-bottom: 80px; -webkit-tap-highlight-color: transparent;
+      padding-bottom: 84px; -webkit-tap-highlight-color: transparent;
     }
 
-    /* Header & Scoreboard */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(15, 17, 23, 0.95); backdrop-filter: blur(8px);
+      background: rgba(15, 17, 23, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border); padding: 12px 16px;
     }
     .top-row { display: flex; justify-content: space-between; align-items: center; }
-    .title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .title { font-size: 1.1rem; font-weight: 700; }
     .phase-badge {
       background: var(--card-2); border: 1px solid var(--border);
       padding: 4px 10px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; color: var(--yellow);
     }
-    .stats-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
-    }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .stat-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 8px;
       padding: 6px; text-align: center; font-size: 0.8rem;
     }
     .stat-box span { display: block; font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
 
-    /* Container & Tabs */
     .container { padding: 14px 16px; max-width: 500px; margin: 0 auto; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Cards & Inputs */
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px; margin-bottom: 12px;
@@ -65,10 +59,9 @@
     }
     input:focus, select:focus { border-color: var(--blue); }
 
-    /* Buttons */
     button {
       border: none; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem;
-      font-weight: 600; cursor: pointer; transition: 0.15s; color: #fff;
+      font-weight: 600; cursor: pointer; color: #fff; white-space: nowrap;
     }
     button:active { transform: scale(0.97); }
     .btn-primary { background: var(--blue); }
@@ -79,35 +72,35 @@
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
     .btn-block { width: 100%; padding: 12px; font-size: 1rem; }
 
-    /* Saved Players Chips */
+    .status-msg {
+      margin-top: 8px; font-size: 0.85rem; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 8px 10px; border-radius: 8px; display: none;
+    }
+
     .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .player-chip {
       background: var(--card-2); border: 1px solid var(--border); color: var(--text);
       padding: 8px 12px; border-radius: 99px; font-size: 0.9rem;
       display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
     }
-    .player-chip.selected { background: rgba(59, 130, 246, 0.2); border-color: var(--blue); color: #93c5fd; }
+    .player-chip.selected { background: rgba(59, 130, 246, 0.25); border-color: var(--blue); color: #93c5fd; }
     .del-x { color: var(--muted); font-weight: bold; padding-left: 4px; }
-    .del-x:hover { color: var(--accent); }
 
-    /* Role Assignment Row */
     .assign-row {
-      display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; align-items: center;
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; align-items: center;
       padding: 8px 0; border-bottom: 1px solid var(--border);
     }
     .assign-row:last-child { border-bottom: none; }
 
-    /* Active Game Player Card */
     .game-player {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 10px; transition: 0.2s;
+      padding: 12px; margin-bottom: 10px;
     }
-    .game-player.dead { opacity: 0.48; background: #14161d; border-color: #222530; }
-    .gp-top { display: flex; justify-content: space-between; align-items: center; }
-    .gp-name { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .gp-role {
-      font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; font-weight: 600;
-    }
+    .game-player.dead { opacity: 0.48; background: #14161d; }
+    .gp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .gp-name { font-size: 1.05rem; font-weight: 700; }
+    .gp-role { font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
     .team-wolf { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
     .team-village { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
     .team-solo { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
@@ -123,22 +116,19 @@
     .gp-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
     .act-btn {
       background: var(--card-2); border: 1px solid var(--border); color: var(--text);
-      padding: 5px 8px; border-radius: 6px; font-size: 0.78rem;
+      padding: 6px 8px; border-radius: 6px; font-size: 0.78rem;
     }
     .act-btn.active { border-color: var(--yellow); background: rgba(245, 158, 11, 0.2); color: #fde68a; }
 
-    /* Night Order Box */
     .order-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .order-step {
       background: var(--card-2); border: 1px solid var(--border); padding: 5px 10px;
       border-radius: 8px; font-size: 0.82rem;
     }
 
-    /* Timer */
     .timer-display { font-size: 2.5rem; font-weight: 800; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
     .timer-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
-    /* Log */
     .log-item {
       font-size: 0.85rem; padding: 8px 10px; border-left: 3px solid var(--blue);
       background: var(--card-2); margin-bottom: 6px; border-radius: 0 6px 6px 0;
@@ -146,11 +136,10 @@
     .log-night { border-left-color: var(--purple); }
     .log-death { border-left-color: var(--accent); }
 
-    /* Bottom Nav */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #13161f;
       border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      z-index: 50; padding-bottom: env(safe-area-inset-bottom);
+      z-index: 50;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted); padding: 10px 4px;
@@ -175,8 +164,6 @@
 </header>
 
 <div class="container">
-
-  <!-- TAB 1: เตรียมรายชื่อ & แจกบท -->
   <div id="tab-setup" class="tab-content active">
     <div class="card">
       <div class="card-title">
@@ -184,10 +171,11 @@
         <span style="font-size:0.8rem; color:var(--muted)" id="selectedCount">เลือก 0 คน</span>
       </div>
       <div class="input-group">
-        <input type="text" id="newPlayerInput" placeholder="พิมพ์ชื่อเพื่อน..." onkeypress="if(event.key==='Enter') addSavedPlayer()" />
+        <input type="text" id="newPlayerInput" placeholder="พิมพ์ชื่อเพื่อน..." onkeydown="if(event.key==='Enter') addSavedPlayer()" />
         <button class="btn-primary" onclick="addSavedPlayer()">เพิ่ม</button>
       </div>
       <div class="chip-grid" id="savedPlayersList"></div>
+      <div class="status-msg" id="playerStatus"></div>
     </div>
 
     <div class="card">
@@ -195,49 +183,42 @@
         <span>2. กำหนดบทบาทให้เพื่อน</span>
         <button class="btn-outline btn-sm" onclick="clearRoles()">ล้างบท</button>
       </div>
-      <div id="roleAssignList">
-        <div style="color:var(--muted); font-size:0.85rem; text-align:center; padding:12px;">
-          กดเลือกชื่อเพื่อนด้านบนเพื่อกำหนดบทบาท
-        </div>
-      </div>
+      <div id="roleAssignList"></div>
       <button class="btn-success btn-block" style="margin-top:12px;" onclick="startGame()">▶ เริ่มเกม (เข้าสู่คืนที่ 1)</button>
+      <div class="status-msg" id="gameStatus"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">3. เพิ่มบทบาทพิเศษเอง (ถ้าการ์ดมีเพิ่ม)</div>
+      <div class="card-title">3. เพิ่มบทบาทพิเศษเอง</div>
       <div class="input-group">
         <input type="text" id="customRoleName" placeholder="ชื่อบท เช่น ผู้เฒ่า, ตัวตลก" />
-        <select id="customRoleTeam" style="width:110px;">
+        <select id="customRoleTeam" style="width:115px;">
           <option value="village">ชาวบ้าน</option>
           <option value="wolf">หมาป่า</option>
           <option value="solo">เดี่ยว/อื่นๆ</option>
         </select>
       </div>
       <div class="input-group" style="margin-bottom:0;">
-        <input type="number" id="customRoleOrder" placeholder="ลำดับตื่น (1-99, 0=ไม่ตื่น)" value="10" />
+        <input type="number" id="customRoleOrder" placeholder="ลำดับตื่น (0=ไม่ตื่น)" value="10" />
         <button class="btn-purple" onclick="addCustomRole()">เพิ่มบทบาท</button>
       </div>
+      <div class="status-msg" id="roleStatus"></div>
     </div>
   </div>
 
-  <!-- TAB 2: คุมเกม (กลางคืน/กลางวัน) -->
   <div id="tab-game" class="tab-content">
     <div class="card">
-      <div class="card-title">
-        <span>ลำดับการเรียกตื่น (เฉพาะบทที่ยังมีชีวิต)</span>
-      </div>
+      <div class="card-title"><span>ลำดับการเรียกตื่น (เฉพาะบทที่ยังมีชีวิต)</span></div>
       <div class="order-list" id="nightOrderList"></div>
     </div>
-
     <div style="display:flex; gap:8px; margin-bottom:12px;">
       <button class="btn-purple btn-block" id="resolveNightBtn" onclick="resolveNight()">☀️ เช้าวันใหม่ (สรุปผลเมื่อคืน)</button>
       <button class="btn-primary btn-block" id="nextNightBtn" style="display:none;" onclick="startNextNight()">🌙 เข้าสู่กลางคืนถัดไป</button>
     </div>
-
+    <div class="status-msg" id="nightSummaryBox" style="margin-bottom:12px;"></div>
     <div id="activePlayersList"></div>
   </div>
 
-  <!-- TAB 3: จับเวลา -->
   <div id="tab-timer" class="tab-content">
     <div class="card">
       <div class="card-title">⏱️ นาฬิกาจับเวลาพูดคุย / โหวต</div>
@@ -255,38 +236,25 @@
     </div>
   </div>
 
-  <!-- TAB 4: ประวัติเหตุการณ์ -->
   <div id="tab-log" class="tab-content">
     <div class="card">
       <div class="card-title">
         <span>📜 บันทึกเหตุการณ์ในเกม</span>
         <button class="btn-danger btn-sm" onclick="resetFullGame()">เริ่มเกมใหม่ทั้งหมด</button>
       </div>
-      <div id="gameLogList">
-        <div style="color:var(--muted); font-size:0.85rem;">ยังไม่มีบันทึก</div>
-      </div>
+      <div id="gameLogList"><div style="color:var(--muted); font-size:0.85rem;">ยังไม่มีบันทึก</div></div>
     </div>
   </div>
-
 </div>
 
 <nav>
-  <button class="nav-btn active" onclick="switchTab('setup', this)">
-    <span class="nav-icon">👥</span><span>รายชื่อ/บท</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('game', this)">
-    <span class="nav-icon">🌙</span><span>คุมเกม</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('timer', this)">
-    <span class="nav-icon">⏱️</span><span>จับเวลา</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('log', this)">
-    <span class="nav-icon">📜</span><span>ประวัติ</span>
-  </button>
+  <button class="nav-btn active" onclick="switchTab('setup', this)"><span class="nav-icon">👥</span><span>รายชื่อ/บท</span></button>
+  <button class="nav-btn" onclick="switchTab('game', this)"><span class="nav-icon">🌙</span><span>คุมเกม</span></button>
+  <button class="nav-btn" onclick="switchTab('timer', this)"><span class="nav-icon">⏱️</span><span>จับเวลา</span></button>
+  <button class="nav-btn" onclick="switchTab('log', this)"><span class="nav-icon">📜</span><span>ประวัติ</span></button>
 </nav>
 
 <script>
-  // บทบาทมาตรฐานชุดการ์ดไทย + ลำดับการตื่น
   const DEFAULT_ROLES = [
     { id: 'cupid', name: 'กามเทพ (Cupid)', team: 'village', order: 1 },
     { id: 'bodyguard', name: 'บอดี้การ์ด / หมอ', team: 'village', order: 2 },
@@ -303,45 +271,54 @@
     { id: 'cult', name: 'เจ้าลัทธิ (Cult Leader)', team: 'solo', order: 6 }
   ];
 
-  // State Management
-  let savedPlayers = JSON.parse(localStorage.getItem('ww_saved_players')) || ['เอ', 'บี', 'ซี', 'ดี', 'อี', 'เอฟ'];
-  let customRoles = JSON.parse(localStorage.getItem('ww_custom_roles')) || [];
-  let selectedPlayers = []; // [{ name, roleId }]
-  let gameState = {
-    started: false,
-    night: 1,
-    isNight: true,
-    players: [], // { name, roleId, alive, lover, bitten, saved, checked, poisoned }
-    logs: []
-  };
+  let savedPlayers = JSON.parse(localStorage.getItem('ww_saved_players') || '[]');
+  let customRoles = JSON.parse(localStorage.getItem('ww_custom_roles') || '[]');
+  let selectedPlayers = [];
+  let gameState = { started: false, night: 1, isNight: true, players: [], logs: [] };
 
-  function getAllRoles() {
-    return [...DEFAULT_ROLES, ...customRoles];
+  function showMsg(id, text, isErr = false) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'block';
+    el.style.color = isErr ? '#fca5a5' : '#6ee7b7';
+    el.style.borderColor = isErr ? 'rgba(239,68,68,0.4)' : 'rgba(16,185,129,0.35)';
+    el.style.background = isErr ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)';
+    el.innerText = text;
   }
+
+  function getAllRoles() { return [...DEFAULT_ROLES, ...customRoles]; }
 
   function saveToStorage() {
     localStorage.setItem('ww_saved_players', JSON.stringify(savedPlayers));
     localStorage.setItem('ww_custom_roles', JSON.stringify(customRoles));
   }
 
-  // Tab Navigation
   function switchTab(tabId, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + tabId).classList.add('active');
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
   }
 
-  // 1. Saved Players Logic
   function renderSavedPlayers() {
     const container = document.getElementById('savedPlayersList');
     container.innerHTML = '';
+    if (savedPlayers.length === 0) {
+      container.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">ยังไม่มีรายชื่อเพื่อน พิมพ์ชื่อแล้วกดเพิ่มได้เลย</div>';
+    }
     savedPlayers.forEach(name => {
       const isSel = selectedPlayers.some(p => p.name === name);
       const chip = document.createElement('div');
       chip.className = 'player-chip' + (isSel ? ' selected' : '');
-      chip.innerHTML = `<span onclick="toggleSelectPlayer('${name}')">${isSel ? '✓ ' : ''}${name}</span>
-                        <span class="del-x" onclick="deleteSavedPlayer('${name}')">×</span>`;
+      const label = document.createElement('span');
+      label.innerText = (isSel ? '✓ ' : '') + name;
+      label.onclick = () => toggleSelectPlayer(name);
+      const del = document.createElement('span');
+      del.className = 'del-x';
+      del.innerText = '×';
+      del.onclick = (e) => { e.stopPropagation(); deleteSavedPlayer(name); };
+      chip.appendChild(label);
+      chip.appendChild(del);
       container.appendChild(chip);
     });
     document.getElementById('selectedCount').innerText = `เลือก ${selectedPlayers.length} คน`;
@@ -351,7 +328,7 @@
   function addSavedPlayer() {
     const input = document.getElementById('newPlayerInput');
     const name = input.value.trim();
-    if (!name) return;
+    if (!name) return showMsg('playerStatus', 'กรุณาพิมพ์ชื่อเพื่อนก่อนครับ', true);
     if (!savedPlayers.includes(name)) {
       savedPlayers.push(name);
       saveToStorage();
@@ -361,6 +338,7 @@
     }
     input.value = '';
     renderSavedPlayers();
+    showMsg('playerStatus', `เพิ่ม "${name}" แล้ว (แตะชื่อเพื่อเลือก/ยกเลิกเข้าเกม)`);
   }
 
   function deleteSavedPlayer(name) {
@@ -372,19 +350,15 @@
 
   function toggleSelectPlayer(name) {
     const idx = selectedPlayers.findIndex(p => p.name === name);
-    if (idx > -1) {
-      selectedPlayers.splice(idx, 1);
-    } else {
-      selectedPlayers.push({ name, roleId: 'villager' });
-    }
+    if (idx > -1) selectedPlayers.splice(idx, 1);
+    else selectedPlayers.push({ name, roleId: 'villager' });
     renderSavedPlayers();
   }
 
-  // 2. Role Assignment Logic
   function renderRoleAssignments() {
     const list = document.getElementById('roleAssignList');
     if (selectedPlayers.length === 0) {
-      list.innerHTML = `<div style="color:var(--muted); font-size:0.85rem; text-align:center; padding:12px;">กดเลือกชื่อเพื่อนด้านบนเพื่อกำหนดบทบาท</div>`;
+      list.innerHTML = `<div style="color:var(--muted); font-size:0.85rem; text-align:center; padding:12px;">แตะเลือกชื่อเพื่อนด้านบนเพื่อกำหนดบทบาท</div>`;
       return;
     }
     const roles = getAllRoles();
@@ -398,43 +372,28 @@
     `).join('');
   }
 
-  function updatePlayerRole(idx, roleId) {
-    selectedPlayers[idx].roleId = roleId;
-  }
-
-  function clearRoles() {
-    selectedPlayers.forEach(p => p.roleId = 'villager');
-    renderRoleAssignments();
-  }
+  function updatePlayerRole(idx, roleId) { selectedPlayers[idx].roleId = roleId; }
+  function clearRoles() { selectedPlayers.forEach(p => p.roleId = 'villager'); renderRoleAssignments(); }
 
   function addCustomRole() {
     const name = document.getElementById('customRoleName').value.trim();
     const team = document.getElementById('customRoleTeam').value;
     const order = parseInt(document.getElementById('customRoleOrder').value) || 0;
-    if (!name) return alert('กรุณาใส่ชื่อบทบาท');
+    if (!name) return showMsg('roleStatus', 'กรุณาใส่ชื่อบทบาทก่อนครับ', true);
     customRoles.push({ id: 'custom_' + Date.now(), name, team, order });
     saveToStorage();
     document.getElementById('customRoleName').value = '';
     renderRoleAssignments();
-    alert(`เพิ่มบท "${name}" เรียบร้อย`);
+    showMsg('roleStatus', `เพิ่มบทบาท "${name}" สำเร็จ พร้อมให้เลือกในช่องกำหนดบทบาทแล้วครับ`);
   }
 
-  // 3. Game Control Logic
   function startGame() {
-    if (selectedPlayers.length < 3) return alert('เลือกผู้เล่นอย่างน้อย 3 คนครับ');
+    if (selectedPlayers.length < 3) return showMsg('gameStatus', 'เลือกผู้เล่นอย่างน้อย 3 คนก่อนเริ่มเกมครับ', true);
     gameState = {
-      started: true,
-      night: 1,
-      isNight: true,
+      started: true, night: 1, isNight: true,
       players: selectedPlayers.map(p => ({
-        name: p.name,
-        roleId: p.roleId,
-        alive: true,
-        lover: false,
-        bitten: false,
-        saved: false,
-        checked: false,
-        poisoned: false
+        name: p.name, roleId: p.roleId, alive: true,
+        lover: false, bitten: false, saved: false, checked: false, poisoned: false
       })),
       logs: [`เริ่มเกมใหม่ (ผู้เล่น ${selectedPlayers.length} คน) — เข้าสู่คืนที่ 1`]
     };
@@ -447,13 +406,8 @@
   }
 
   function updateGameUI() {
-    // Update Header & Stats
     const badge = document.getElementById('phaseBadge');
-    if (!gameState.started) {
-      badge.innerText = 'เตรียมเกม';
-    } else {
-      badge.innerText = gameState.isNight ? `🌙 คืนที่ ${gameState.night}` : `☀️ เช้าวันที่ ${gameState.night}`;
-    }
+    badge.innerText = !gameState.started ? 'เตรียมเกม' : (gameState.isNight ? `🌙 คืนที่ ${gameState.night}` : `☀️ เช้าวันที่ ${gameState.night}`);
 
     let vCount = 0, wCount = 0, sCount = 0;
     gameState.players.forEach(p => {
@@ -467,30 +421,19 @@
     document.getElementById('statWolf').innerText = wCount;
     document.getElementById('statSolo').innerText = sCount;
 
-    // Night Order
     const orderContainer = document.getElementById('nightOrderList');
-    const activeRoles = gameState.players
-      .filter(p => p.alive)
-      .map(p => getRoleObj(p.roleId))
-      .filter(r => r.order > 0);
-    
+    const activeRoles = gameState.players.filter(p => p.alive).map(p => getRoleObj(p.roleId)).filter(r => r.order > 0);
     const uniqueOrder = [];
-    const seenNames = new Set();
+    const seen = new Set();
     activeRoles.sort((a, b) => a.order - b.order).forEach(r => {
-      if (!seenNames.has(r.name)) {
-        seenNames.add(r.name);
-        uniqueOrder.push(r);
-      }
+      if (!seen.has(r.name)) { seen.add(r.name); uniqueOrder.push(r); }
     });
-
     orderContainer.innerHTML = uniqueOrder.length
       ? uniqueOrder.map((r, i) => `<div class="order-step">${i + 1}. ${r.name}</div>`).join('')
       : `<div style="color:var(--muted); font-size:0.85rem;">ไม่มีบทที่ต้องตื่น</div>`;
 
-    // Buttons toggle
     document.getElementById('resolveNightBtn').style.display = gameState.isNight ? 'block' : 'none';
     document.getElementById('nextNightBtn').style.display = !gameState.isNight ? 'block' : 'none';
 
-    // Render Players
     const list = document.getElementById('activePlayersList');
-    list.innerHTML = gameSt
+    list.innerHTML = gameState.players.map((p, idx) =
